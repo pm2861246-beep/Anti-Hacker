@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Hacker Pro v1.1</title>
+    <!-- Importação de ícones modernos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-global: #0f172a;
+            --bg-app: #1e293b;
+            --bg-card: #334155;
+            --primary: #3b82f6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-global);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Container do Smartphone Premium */
+        .smartphone-container {
+            width: 360px;
+            height: 740px; /* Aumentado ligeiramente para acomodar o novo campo */
+            background-color: var(--bg-app);
+            border-radius: 40px;
+            box-shadow: 0px 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 14px solid #0f172a;
+            outline: 2px solid #334155;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Barra de Status do Celular Simulado */
+        .phone-header {
+            height: 30px;
+            padding: 5px 25px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            z-index: 5;
+        }
+
+        .phone-header .icons i {
+            margin-left: 5px;
+        }
+
+        /* Tela Principal */
+        .app-screen {
+            padding: 15px 20px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+            z-index: 2;
+        }
+
+        .app-brand {
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .app-brand h1 {
+            font-size: 22px;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: linear-gradient(to right, #3b82f6, #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .app-brand p {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin: 4px 0 0 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Escudo Central Animado */
+        .shield-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .shield-pulse {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--danger);
+            opacity: 0.15;
+            transition: background 0.5s ease, transform 0.3s ease;
+            animation: pulse-anim 2s infinite;
+        }
+
+        .shield-main {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ef4444, #991b1b);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 38px;
+            color: white;
+            box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.4);
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 3;
+        }
+
+        /* Estados Ativos da Proteção */
+        .protected .shield-pulse {
+            background: var(--success);
+        }
+
+        .protected .shield-main {
+            background: linear-gradient(135deg, #10b981, #065f46);
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4);
+            transform: scale(1.05);
+        }
+
+        @keyframes pulse-anim {
+            0% { transform: scale(0.95); opacity: 0.2; }
+            50% { transform: scale(1.2); opacity: 0.05; }
+            100% { transform: scale(0.95); opacity: 0.2; }
+        }
+
+        /* Status Box */
+        .status-box {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .status-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--danger);
+            margin-bottom: 4px;
+            transition: color 0.3s;
+        }
+
+        .protected .status-title {
+            color: var(--success);
+        }
+
+        .status-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Painel de Ações e Inputs */
+        .simulator-card {
+            background-color: var(--bg-card);
+            border-radius: 20px;
+            width: 100%;
+            padding: 16px;
+            box-sizing: border-box;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 12px;
+        }
+
+        .simulator-card h3 {
+            margin: 0 0 12px 0;
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Campo de Input Profissional para o Link */
+        .input-scanner-container {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .link-input {
+            flex: 1;
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .link-input:focus {
+            border-color: var(--primary);
+        }
+
+        .scan-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scan-btn:hover {
+            background-color: #2563eb;
+        }
+
+        .link-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .action-btn {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .action-btn i.fa-chevron-right {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .action-btn.danger-link:hover {
+            border-color: rgba(239, 68, 68, 0.4);
+            background-color: rgba(239, 68, 68, 0.08);
+        }
+
+        /* OVERLAYS / MODAIS INTERNOS */
+        .overlay-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            box-sizing: border-box;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(0.9);
+        }
+
+        .overlay-screen.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        .overlay-danger { background-color: #7f1d1d; }
+        .overlay-success { background-color: #064e3b; }
+
+        .overlay-screen .icon-alert {
+            font-size: 55px;
+            margin-bottom: 20px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-8px); }
+        }
+
+        .overlay-screen h2 {
+            font-size: 24px;
+            margin: 0 0 12px 0;
+            font-weight: 800;
+        }
+
+        .overlay-screen p {
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: center;
+            margin: 0 0 20px 0;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .url-badge {
+            font-family: monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            word-break: break-all;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 90%;
+            text-align: center;
+        }
+
+        .close-modal-btn {
+            background-color: white;
+            color: #0f172a;
+            border: none;
+            padding: 14px 32px;
+            font-weight: 700;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+            font-size: 14px;
+        }
+
+        .close-modal-btn:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+
+    <div class="smartphone-container" id="appContainer">
+        
+        <!-- Barra superior simulando celular -->
+        <div class="phone-header">
+            <span>09:41</span>
+            <div class="icons">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- MODAL: AMEAÇA DETECTADA -->
+        <div id="dangerScreen" class="overlay-screen overlay-danger">
+            <i class="fas fa-shield-virus icon-alert"></i>
+            <h2>Bloqueado!</h2>
+            <p>O sistema interceptou uma tentativa de acesso a uma página hacker falsificada (Phishing).</p>
+            <div id="blockedUrl" class="url-badge"></div>
+            <button class="close-modal-btn" onclick="fecharModais()">Voltar ao Seguro</button>
+        </div>
+
+        <!-- MODAL: LINK SEGURO -->
+        <div id="successScreen" class="overlay-screen overlay-success">
+            <i class="fas fa-shield-check icon-alert" style="color: var(--success)"></i>
+            <h2>Link Seguro</h2>
+            <p>Varredura completa concluída. O endereço de destino não apresenta riscos conhecidos.</p>
+            <div id="safeUrl" class="url-badge"></div>
+            <button class="close-modal-btn" onclick="fecharModais()">Prosseguir Navegação</button>
+        </div>
+
+        <!-- TELA DO APP PRINCIPAL -->
+        <div class="app-screen">
+            
+            <div class="app-brand">
+                <h1>ANTI-HACKER</h1>
+                <p>Proteção Cibernética Pro</p>
+            </div>
+
+            <!-- Botão de Escudo Interativo -->
+            <div class="shield-container">
+                <div class="shield-pulse"></div>
+                <div id="mainShield" class="shield-main" onclick="alternarProtecao()">
+                    <i id="shieldIcon" class="fas fa-lock-open"></i>
+                </div>
+            </div>
+
+            <!-- Textos de Status -->
+            <div class="status-box">
+                <div id="statusTitle" class="status-title">Sistema Vulnerável</div>
+                <div id="statusDesc" class="status-desc">Toque no escudo para ligar o firewall</div>
+            </div>
+
+            <!-- NOVO: Analisador de Link por Input -->
+            <div class="simulator-card">
+                <h3><i class="fas fa-search-links"></i> Analisar Link Manual</h3>
+                <div class="input-scanner-container">
+                    <input type="text" id="customUrlInput" class="link-input" placeholder="Cole ou digite o link aqui...">
+                    <button class="scan-btn" onclick="analisarLinkManual()">
+                        <i class="fas fa-radar"></i> Ver
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sandbox de Testes (Simulador Prontos) -->
+            <div class="simulator-card" style="margin-bottom: 0;">
+                <h3><i class="fas fa-terminal"></i> Links de Teste rápido</h3>
+                <div class="link-group">
+                    <button class="action-btn danger-link" onclick="testarLink('http://banco-fake-login-golpe.com')">
+                        <span><i class="fas fa-link" style="color: var(--danger); margin-right: 8px;"></i> Link Malicioso</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <button class="action-btn" onclick="testarLink('https://www.google.com')">
+                        <span><i class="fas fa-link" style="color: var(--primary); margin-right: 8px;"></i> Link Confiável</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let protecaoAtiva = false;
+
+        function alternarProtecao() {
+            const container = document.getElementById('appContainer');
+            const icon = document.getElementById('shieldIcon');
+            const title = document.getElementById('statusTitle');
+            const desc = document.getElementById('statusDesc');
+
+            if (!protecaoAtiva) {
+                protecaoAtiva = true;
+                container.classList.add('protected');
+                icon.className = "fas fa-shield-halved";
+                title.textContent = "Proteção Ativa";
+                desc.textContent = "Varredura em tempo real habilitada";
+            } else {
+                protecaoAtiva = false;
+                container.classList.remove('protected');
+                icon.className = "fas fa-lock-open";
+                title.textContent = "Sistema Vulnerável";
+                desc.textContent = "Toque no escudo para ligar o firewall";
+            }
+        }
+
+        // Função para ler o input digitado pelo usuário
+        function analisarLinkManual() {
+            const inputField = document.getElementById('customUrlInput');
+            const urlDigitada = inputField.value.trim();
+
+            if (urlDigitada === "") {
+                alert("Por favor, cole ou digite um link primeiro antes de verificar.");
+                return;
+            }
+
+            testarLink(urlDigitada);
+        }
+
+        function testarLink(url) {
+            // Caso 1: Proteção desativada -> Avisa o risco e "abre"
+            if (!protecaoAtiva) {
+                alert(`⚠️ Alerta Crítico!\n\nVocê tentou verificar: ${url}\n\nComo o Anti-Hacker está DESATIVADO, o firewall não agiu e o link seria aberto diretamente no navegador real, colocando você em risco.`);
+                window.open(url, '_blank');
+                return;
+            }
+
+            // Normaliza o texto para pegar palavras suspeitas
+            const urlMin = url.toLowerCase();
+
+            // Caso 2: Proteção ativa e detecta gatilhos de vírus/golpes no link colado
+            if (urlMin.includes("fake") || urlMin.includes("golpe") || urlMin.includes("virus") || urlMin.includes("clone")) {
+                document.getElementById('blockedUrl').textContent = url;
+                document.getElementById('dangerScreen').classList.add('show');
+            } 
+            // Caso 3: Proteção ativa e link limpo
+            else {
+                document.getElementById('safeUrl').textContent = url;
+                document.getElementById('successScreen').classList.add('show');
+            }
+        }
+
+        function fecharModais() {
+            document.getElementById('dangerScreen').classList.remove('show');
+            document.getElementById('successScreen').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
